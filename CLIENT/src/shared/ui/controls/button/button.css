@@ -1,0 +1,30 @@
+.button {
+  font-weight: 500;
+  white-space: nowrap;
+
+  padding: 0px 15px;
+
+  display: grid;
+
+  grid-template-rows: 35px;
+  align-items: center;
+
+  background: var(--window);
+  border-radius: var(--radius-pill);
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+
+  transition: background 0.15s;
+}
+
+.button:hover {
+  background: var(--fill-2);
+}
+
+.button.is-active {
+  color: var(--accent-label);
+
+  background: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}

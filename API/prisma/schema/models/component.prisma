@@ -1,0 +1,36 @@
+// Из чего состоит продукт: эспрессо, молоко, хлопок, резина
+model Component {
+  id String @id @default(nanoid())
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  // Видна только в админке: отличает «молоко» для кофе от «молоко» для выпечки
+  note String?
+
+  mediaType MediaType @default(NONE)
+  pictureId String?
+  picture   Picture?  @relation(fields: [pictureId], references: [id], onDelete: Restrict)
+  emoji     String?
+
+  // Предупредить покупателя: молоко, орехи, глютен
+  isAllergen Boolean @default(false)
+  // Показывать ли покупателям
+  isEnabled  Boolean @default(true)
+
+  position Int
+
+  // Варианты модификаторов, которые добавляют его в продукт
+  modifierOptions ModifierOption[]
+  // Продукты, в составе которых он есть
+  products        ProductComponent[]
+  // Продукты, где его заменяет выбор покупателя
+  replacements    ProductModifier[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([position])
+  @@index([pictureId])
+}

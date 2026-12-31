@@ -1,0 +1,31 @@
+/* common */
+
+/* Липнет к низу экрана, пока покупатель выбирает. Поля закрывают то, что проезжает под ней */
+.buy-bar {
+  padding: 10px 0px;
+
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: auto minmax(0px, 1fr);
+  align-items: center;
+
+  background: var(--bg);
+
+  position: sticky;
+  bottom: 0px;
+  z-index: 1;
+}
+
+.buy-bar .primary-button:only-child {
+  grid-column: 1 / -1;
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  /* Последней в колонке: остаётся на экране и под описанием */
+  .buy-bar {
+    order: 1;
+  }
+}

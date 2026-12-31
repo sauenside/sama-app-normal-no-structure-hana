@@ -1,0 +1,44 @@
+/* Расстояния на странице держатся только на gap */
+.menu-board {
+  display: grid;
+  gap: 30px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* Подкатегории и всё под ними. Просвет появляется вместе с подкатегориями.
+   Браузер не подкручивает страницу сам, когда меняется категория */
+.menu-board-body {
+  display: grid;
+  gap: 0px;
+
+  grid-template-columns: minmax(0px, 1fr);
+  align-content: start;
+
+  transition: gap 0.3s;
+
+  overflow-anchor: none;
+}
+
+.menu-board-body.has-bar {
+  gap: 20px;
+}
+
+/* Категорию выбрали нажатием. Высоты хватает на целый экран: в короткой категории страница остаётся там, где была */
+.menu-board-body.is-chosen {
+  min-height: 100vh;
+}
+
+.menu-board-content {
+  display: grid;
+  gap: 30px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.menu-board-message {
+  color: var(--label-2);
+  text-align: center;
+
+  padding: 50px 0px;
+}

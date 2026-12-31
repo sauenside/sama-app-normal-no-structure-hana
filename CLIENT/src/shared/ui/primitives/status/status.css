@@ -1,0 +1,25 @@
+.status {
+  font-size: 14px;
+  font-weight: 500;
+
+  display: grid;
+  gap: 10px;
+
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: start;
+}
+
+.status::before {
+  content: "";
+
+  width: 10px;
+  height: 10px;
+
+  background: var(--label-3);
+  border-radius: 50%;
+}
+
+.status.is-active::before {
+  background: var(--green);
+}

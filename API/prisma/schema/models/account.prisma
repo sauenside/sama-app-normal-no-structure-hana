@@ -1,0 +1,18 @@
+// Кто может войти в админку. Аккаунты создаёт команда npm run account, регистрации на сайте нет
+model Account {
+  id String @id @default(nanoid())
+
+  // Всегда маленькими буквами: телефон сам пишет первую заглавной
+  name String @unique
+
+  // Сам пароль не хранится, только его отпечаток
+  passwordHash String
+
+  // Отключённый войти не может, данные магазина остаются
+  isActive Boolean @default(true)
+
+  sessions Session[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+}

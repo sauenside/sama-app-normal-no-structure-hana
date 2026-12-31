@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev:api": "npm run start:dev --prefix API",
+    "dev:secret": "npm run dev --prefix SECRET",
+    "dev:client": "npm run dev --prefix CLIENT",
+    "dev": "concurrently -n api,secret,client -c #ffffff,#8e8e93,#417eda \"npm run dev:api\" \"npm run dev:secret\" \"npm run dev:client\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.4"
+  }
+}

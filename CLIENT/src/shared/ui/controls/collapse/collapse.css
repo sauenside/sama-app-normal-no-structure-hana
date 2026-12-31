@@ -1,0 +1,43 @@
+.collapse {
+  padding: 15px 0px;
+
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+
+  border-top: 1px solid var(--separator);
+}
+
+.collapse-head {
+  font-weight: 500;
+  text-align: left;
+
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr) auto;
+  align-items: center;
+}
+
+.collapse-head svg {
+  color: var(--label-2);
+
+  transition: transform 0.15s;
+}
+
+.collapse.is-open > .collapse-head svg {
+  transform: rotate(180deg);
+}
+
+.collapse-content {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* Закрытый текст остаётся на странице, поэтому его видят поисковики */
+.collapse:not(.is-open) > .collapse-content {
+  display: none;
+}

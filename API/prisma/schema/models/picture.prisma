@@ -1,0 +1,24 @@
+model Picture {
+  id String @id @default(nanoid())
+
+  key         String @unique
+  contentType String
+  size        Int?
+  width       Int
+  height      Int
+
+  status PictureStatus @default(PENDING)
+
+  categories     Category[]
+  promotions     Promotion[]
+  components     Component[]
+  products       ProductPicture[]
+  posts          PostPicture[]
+  businessLogos  Business[]       @relation("BusinessLogo")
+  businessCovers Business[]       @relation("BusinessCover")
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([status, createdAt])
+}

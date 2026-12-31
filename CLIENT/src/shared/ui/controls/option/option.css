@@ -1,0 +1,39 @@
+/* Обычно высота 40px, длинный текст переносится, и капсула растёт */
+.option {
+  line-height: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  padding: 10px 15px;
+
+  background: var(--window);
+  border-radius: 20px;
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+
+  transition:
+    background 0.15s,
+    outline-color 0.15s;
+}
+
+.option:hover:enabled {
+  outline: 1px solid var(--accent);
+}
+
+.option:disabled {
+  color: var(--label-3);
+
+  cursor: default;
+}
+
+/* Перечёркнут: такого сейчас нет */
+.option.is-gone {
+  text-decoration: line-through;
+}
+
+.option.is-active {
+  color: var(--accent-label);
+
+  background: var(--accent);
+  outline: 1px solid var(--accent);
+}

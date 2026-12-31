@@ -1,0 +1,28 @@
+.info-rows {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.info-row {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: auto minmax(0px, 1fr) auto;
+  align-items: center;
+}
+
+.info-row > svg {
+  color: var(--label-3);
+}
+
+.info-row-text {
+  display: grid;
+  gap: 2px;
+}
+
+.info-row-value {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

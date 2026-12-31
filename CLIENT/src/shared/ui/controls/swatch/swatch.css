@@ -1,0 +1,37 @@
+.swatch {
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 50%;
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+
+  transition: outline-color 0.15s;
+}
+
+.swatch:hover:enabled {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+
+.swatch.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swatch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Перечёркнут: такого сейчас нет */
+.swatch.is-gone::after {
+  content: "";
+
+  width: 100%;
+
+  border-top: 1px solid var(--label);
+
+  transform: rotate(-45deg);
+}

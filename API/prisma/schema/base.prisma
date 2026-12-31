@@ -1,0 +1,11 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../../src/shared/database/generated"
+  moduleFormat    = "cjs"
+  // Запись вместе со связями приходит одним запросом: база далеко, каждое обращение стоит сотни миллисекунд
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}

@@ -1,0 +1,75 @@
+.locale-switch {
+  display: grid;
+
+  justify-content: start;
+
+  position: relative;
+}
+
+.locale-switch-button {
+  color: var(--label-2);
+
+  padding: 0px 10px;
+
+  display: grid;
+  gap: 5px;
+
+  grid-template-rows: 35px;
+  grid-auto-flow: column;
+  align-items: center;
+
+  background: var(--fill-2);
+  border-radius: var(--radius-pill);
+
+  transition: background 0.15s;
+}
+
+.locale-switch-button:hover {
+  background: var(--fill);
+}
+
+.locale-switch-button svg {
+  transition: transform 0.15s;
+}
+
+.locale-switch.is-open .locale-switch-button svg {
+  transform: rotate(180deg);
+}
+
+.locale-switch-menu {
+  padding: 5px;
+
+  display: grid;
+
+  grid-template-columns: 170px;
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+  outline: 1px solid var(--separator);
+
+  box-shadow: 0px 10px 30px rgb(0 0 0 / 10%);
+
+  position: absolute;
+  z-index: 3;
+}
+
+.locale-switch-item {
+  padding: 0px 10px;
+
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: 20px minmax(0px, 1fr) auto;
+  grid-template-rows: 40px;
+  align-items: center;
+
+  border-radius: var(--radius-field);
+}
+
+.locale-switch-item:hover {
+  background: var(--fill-2);
+}
+
+.locale-switch-item.is-active {
+  font-weight: 500;
+}

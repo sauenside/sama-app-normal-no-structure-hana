@@ -1,0 +1,26 @@
+// Отзыв, предложение или жалоба, приходит с сайта
+model Review {
+  id String @id @default(nanoid())
+
+  // Выбирает покупатель
+  type ReviewType @default(REVIEW)
+
+  authorName String
+  // Как связаться: номер, Instagram, Telegram, что угодно. Видит только админ
+  contact    String?
+
+  // От 1 до 5, есть только у отзыва
+  rating  Int?
+  // На том языке, на котором написали
+  content String?
+
+  // Ответ заведения, виден под отзывом
+  reply String?
+
+  status ReviewStatus @default(NEW)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([status, createdAt])
+}

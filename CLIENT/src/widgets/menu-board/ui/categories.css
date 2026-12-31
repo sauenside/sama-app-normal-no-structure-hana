@@ -1,0 +1,38 @@
+/* Фото крупнее кнопок, и просвет между ними больше */
+.button-row-list:has(.categories-item) {
+  gap: 20px;
+}
+
+.categories-item {
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  display: grid;
+  gap: 5px;
+
+  grid-template-columns: 70px;
+}
+
+.categories-item .thumb {
+  background: var(--window);
+  outline: 1px solid var(--separator);
+  outline-offset: -1px;
+}
+
+.categories-item:hover .thumb {
+  outline: 1px solid var(--accent-border);
+}
+
+.categories-item.is-active {
+  font-weight: 600;
+}
+
+.categories-item.is-active .thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.categories-item.is-pale .thumb {
+  opacity: 0.5;
+}

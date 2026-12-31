@@ -1,0 +1,10 @@
+// Единица продажи продукта и количества компонента; процент — только для состава: «хлопок 95 %»
+enum MeasurementUnit {
+  PIECE
+  GRAM
+  KILOGRAM
+  MILLILITER
+  LITER
+  METER
+  PERCENT
+}

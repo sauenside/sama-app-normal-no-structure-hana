@@ -1,0 +1,24 @@
+.review-card-head {
+  display: grid;
+  gap: 15px;
+
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.review-card-reply {
+  padding: 15px;
+
+  display: grid;
+  gap: 5px;
+
+  grid-template-columns: minmax(0px, 1fr);
+
+  background: var(--fill-2);
+  border-radius: var(--radius-field);
+}
+
+.review-card-reply-title {
+  font-weight: 500;
+}

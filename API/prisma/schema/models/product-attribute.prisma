@@ -1,0 +1,20 @@
+// Характеристика, общая для всего продукта: материал хлопок, диагональ 27.
+// Несколько значений одного атрибута — несколько строк
+model ProductAttribute {
+  id String @id @default(nanoid())
+
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  attributeId String
+  attribute   Attribute @relation(fields: [attributeId], references: [id], onDelete: Restrict)
+
+  // Заполнено одно поле, смотря какой тип у атрибута
+  valueId String?
+  value   AttributeValue? @relation(fields: [valueId], references: [id], onDelete: Restrict)
+  number  Float?
+  boolean Boolean?
+
+  @@unique([productId, attributeId, valueId])
+  @@index([attributeId])
+  @@index([valueId])
+}

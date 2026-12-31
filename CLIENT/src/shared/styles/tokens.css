@@ -1,0 +1,53 @@
+/*
+  Дизайн по умолчанию. Цвета, шрифт и скругления берутся только отсюда:
+  чтобы поменять вид сайта под заказчика, обычно хватает этого файла
+*/
+:root {
+  --bg: #eef2f5;
+  --window: #ffffff;
+  --label: #303030;
+  --label-2: #6e6e73;
+  --label-3: #adadb2;
+  --separator: #dad8d8;
+  --border: #d2d2d7;
+  --fill: #e8e8ed;
+  --fill-2: #f2f2f5;
+  --accent: #303030;
+  --accent-label: #ffffff;
+  --accent-hover: #1d1d1f;
+  --accent-border: #c7c7cc;
+  --accent-ring: #8e8e93;
+  --red: #d70015;
+  --green: #30b158;
+
+  /* Спокойные цвета блоков без фото, текст на них белый */
+  --tone-0: #303030;
+  --tone-1: #2f5d50;
+  --tone-2: #2b4a6f;
+  --tone-3: #8a4b38;
+  --tone-4: #5b3a5e;
+  --tone-label: #ffffff;
+
+  /* Блок приподнят над страницей */
+  --shadow: 0px 1px 2px rgb(0 0 0 / 5%), 0px 10px 25px rgb(0 0 0 / 6%);
+
+  --font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-currency), var(--font-inter),
+    "Segoe UI", system-ui, sans-serif;
+
+  --header-height: 60px;
+  /* Сколько шапка занимает сейчас: 0px, когда спрятана */
+  --header-top: var(--header-height);
+
+  --radius-card: 15px;
+  --radius-field: 10px;
+  --radius-pill: 100px;
+
+  color-scheme: light;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 50px;
+  }
+}

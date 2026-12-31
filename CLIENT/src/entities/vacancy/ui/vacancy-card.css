@@ -1,0 +1,73 @@
+/* common */
+
+.vacancy-card {
+  padding: 25px;
+
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: minmax(0px, 1fr) auto auto;
+  align-items: center;
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+}
+
+.vacancy-card-content {
+  display: grid;
+  gap: 10px;
+}
+
+.vacancy-card-name {
+  font-size: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.vacancy-card-salary {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.vacancy-card-arrow {
+  display: grid;
+
+  grid-template-columns: 45px;
+  grid-template-rows: 45px;
+  place-items: center;
+
+  background: var(--fill);
+  border-radius: 50%;
+
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.vacancy-card:hover .vacancy-card-arrow {
+  color: var(--accent-label);
+
+  background: var(--accent);
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .vacancy-card {
+    padding: 20px;
+
+    gap: 15px;
+
+    grid-template-columns: minmax(0px, 1fr) auto;
+  }
+
+  /* Зарплата не помещается рядом с названием, встаёт под ним во всю ширину */
+  .vacancy-card-salary {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .vacancy-card-name {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,11 @@
+.review-form {
+  display: grid;
+  gap: 25px;
+
+  grid-template-columns: minmax(0px, 600px);
+}
+
+.review-form-error {
+  color: var(--red);
+  text-align: center;
+}

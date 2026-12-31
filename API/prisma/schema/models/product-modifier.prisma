@@ -1,0 +1,17 @@
+// Модификатор, который предлагают к продукту
+model ProductModifier {
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  modifierId String
+  modifier   Modifier @relation(fields: [modifierId], references: [id], onDelete: Restrict)
+
+  // Какой компонент состава заменяет выбор: миндальное вместо обычного молока. null — ничего, это добавка
+  replacedComponentId String?
+  replacedComponent   Component? @relation(fields: [replacedComponentId], references: [id], onDelete: Restrict)
+
+  position Int
+
+  @@id([productId, modifierId])
+  @@index([modifierId])
+  @@index([replacedComponentId])
+}

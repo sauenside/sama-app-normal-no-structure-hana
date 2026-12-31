@@ -1,0 +1,27 @@
+// Отметка на карточке продукта: «новинка», «хит», «острое»
+model Label {
+  id String @id @default(nanoid())
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  // null — только текст
+  emoji String?
+  // Цвет фона, например #303030; цвет текста подбирается по нему
+  color String
+
+  // Показывать ли покупателям
+  isEnabled Boolean @default(true)
+
+  position Int
+
+  products ProductLabel[]
+  // Где метка стоит на карточке
+  cards    Product[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([position])
+}

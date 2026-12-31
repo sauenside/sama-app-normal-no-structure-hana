@@ -1,0 +1,24 @@
+// Значение атрибута: «чёрный», «хлопок», «42»
+model AttributeValue {
+  id String @id @default(nanoid())
+
+  attributeId String
+  attribute   Attribute @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  // Только для цвета, например #303030
+  color String?
+
+  position Int
+
+  products ProductAttribute[]
+  variants ProductVariantValue[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([attributeId, position])
+}

@@ -1,0 +1,10 @@
+// Значение атрибута у разновидности; используемое значение удалить нельзя
+model ProductVariantValue {
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  valueId   String
+  value     AttributeValue @relation(fields: [valueId], references: [id], onDelete: Restrict)
+
+  @@id([variantId, valueId])
+  @@index([valueId])
+}

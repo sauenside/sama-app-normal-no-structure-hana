@@ -1,0 +1,75 @@
+/* common */
+
+.promotion-cards {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* Карточки одного ряда одной высоты */
+.promotion-cards > a {
+  display: grid;
+}
+
+.promotion-card-discount {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.promotion-card-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.promotion-card .hint {
+  color: inherit;
+}
+
+.promotion-card.is-main .promotion-card-name {
+  font-size: 24px;
+}
+
+.promotion-card.is-main .hint {
+  font-size: 14px;
+}
+
+/* desktop */
+
+@media (min-width: 768px) {
+  .promotion-card.is-main {
+    --cover-height: 260px;
+  }
+
+  .promotion-card.is-main > .cover-content {
+    padding: 30px;
+
+    gap: 10px;
+  }
+
+  .promotion-card.is-main .promotion-card-discount {
+    font-size: 60px;
+    line-height: 60px;
+  }
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .promotion-cards {
+    gap: 10px;
+
+    grid-template-columns: minmax(0px, 1fr);
+  }
+
+  .promotion-card {
+    --cover-height: 150px;
+  }
+
+  /* Выше обычного: иначе текст закрыл бы всё фото */
+  .promotion-card.has-picture,
+  .promotion-card.is-main {
+    --cover-height: 200px;
+  }
+}

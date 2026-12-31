@@ -1,0 +1,14 @@
+.price {
+  display: grid;
+  gap: 5px;
+
+  grid-auto-flow: column;
+  align-items: baseline;
+  justify-content: start;
+}
+
+.old-price {
+  color: var(--label-2);
+  font-size: 12px;
+  text-decoration: line-through;
+}

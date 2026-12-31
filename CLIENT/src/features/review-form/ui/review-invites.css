@@ -1,0 +1,70 @@
+/* common */
+
+.review-invites {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* Текст тянется, поэтому кнопки соседних плиток на одной линии */
+.review-invite {
+  padding: 25px;
+
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow);
+}
+
+.review-invite-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.review-invite-action {
+  font-weight: 500;
+
+  padding: 0px 15px;
+
+  display: grid;
+  gap: 5px;
+
+  grid-template-rows: 35px;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-self: start;
+
+  background: var(--fill);
+  border-radius: var(--radius-pill);
+
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.review-invite:hover .review-invite-action {
+  color: var(--accent-label);
+
+  background: var(--accent);
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .review-invites {
+    gap: 10px;
+
+    grid-template-columns: minmax(0px, 1fr);
+  }
+
+  .review-invite {
+    padding: 20px;
+  }
+}

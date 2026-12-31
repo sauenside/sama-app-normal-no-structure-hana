@@ -1,0 +1,67 @@
+/* common */
+
+.layout {
+  display: grid;
+
+  grid-auto-flow: column;
+
+  transition:
+    grid-template-columns 0.5s,
+    transform 0.5s;
+}
+
+.layout-body {
+  min-height: 100dvh;
+
+  display: grid;
+
+  grid-template-columns: minmax(0px, 1fr);
+  align-content: start;
+}
+
+/* Дальше 1200px страница не растягивается, а встаёт по центру */
+.layout-page {
+  padding: 10px 15px 15px;
+
+  display: grid;
+
+  grid-template-columns: minmax(0px, 1200px);
+  justify-content: center;
+}
+
+/* desktop */
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 65px minmax(0px, 1fr);
+  }
+
+  .layout.is-expanded {
+    grid-template-columns: 230px minmax(0px, 1fr);
+  }
+}
+
+/* mobile */
+
+/* Панель слева за краем экрана, открывается сдвигом всей страницы. На узком экране половины мало для казахских названий */
+@media (max-width: 767px) {
+  .layout {
+    grid-auto-columns: max(50%, 200px) 100%;
+    justify-content: start;
+
+    transform: translate(min(-50%, -200px), 0%);
+  }
+
+  .layout.is-shifted {
+    transform: translate(0%, 0%);
+  }
+
+  .layout-page.is-inactive {
+    pointer-events: none;
+  }
+
+  /* Прокручивается окно, а не страница внутри него, поэтому и останавливаем его */
+  :root:has(.layout.is-shifted) {
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,28 @@
+/* common */
+
+.product-cards {
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.product-cards.is-vertical {
+  gap: 30px 20px;
+
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .product-cards {
+    grid-template-columns: minmax(0px, 1fr);
+  }
+
+  .product-cards.is-vertical {
+    gap: 20px 10px;
+
+    grid-template-columns: repeat(2, minmax(0px, 1fr));
+  }
+}

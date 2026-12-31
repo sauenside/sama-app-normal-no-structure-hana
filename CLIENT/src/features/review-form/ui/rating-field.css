@@ -1,0 +1,20 @@
+.rating-field {
+  display: grid;
+  gap: 10px;
+}
+
+.rating-field-title {
+  font-weight: 500;
+}
+
+.rating-field-stars {
+  display: grid;
+
+  grid-template-columns: repeat(5, 45px);
+  grid-template-rows: 45px;
+  justify-content: start;
+}
+
+.rating-field.is-missing .hint {
+  color: var(--red);
+}

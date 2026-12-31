@@ -1,0 +1,49 @@
+.gallery {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* Одно фото на ширину, остальные листаются вбок */
+.gallery-slides {
+  display: grid;
+
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+
+  border-radius: var(--radius-card);
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  
+}
+
+.gallery-slides .thumb {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery-previews {
+  display: grid;
+  gap: 10px;
+
+  grid-auto-flow: column;
+  justify-content: start;
+
+  overflow-x: auto;
+  
+}
+
+.gallery-preview {
+  border-radius: 15px;
+
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.gallery-preview:hover,
+.gallery-preview.is-active {
+  opacity: 1;
+}

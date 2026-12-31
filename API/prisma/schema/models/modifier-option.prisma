@@ -1,0 +1,32 @@
+// Вариант модификатора: «350 мл», «сироп»
+model ModifierOption {
+  id String @id @default(nanoid())
+
+  modifierId String
+  modifier   Modifier @relation(fields: [modifierId], references: [id], onDelete: Cascade)
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  // Что вариант добавляет в продукт: по нему видны аллерген и картинка
+  componentId String?
+  component   Component? @relation(fields: [componentId], references: [id], onDelete: Restrict)
+
+  // Доплата к цене продукта, 0 — бесплатно
+  price Int @default(0)
+
+  // Выбран сразу, когда покупатель открывает продукт
+  isDefault Boolean @default(false)
+
+  isActive  Boolean @default(true)
+  isEnabled Boolean @default(true)
+
+  position Int
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([modifierId, position])
+  @@index([componentId])
+}

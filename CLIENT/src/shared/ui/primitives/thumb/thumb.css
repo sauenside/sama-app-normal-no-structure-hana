@@ -1,0 +1,87 @@
+.thumb {
+  color: var(--label-3);
+
+  display: grid;
+
+  place-items: center;
+
+  background: var(--fill);
+
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.4s;
+}
+
+/* Фото карточки, на которую навели */
+a:hover > .thumb-lg img,
+a:hover > .thumb-fill img,
+a:hover > .thumb-wide img {
+  transform: scale(1.05);
+}
+
+.thumb-sm {
+  font-size: 18px;
+
+  grid-template-columns: 30px;
+  grid-template-rows: 30px;
+
+  border-radius: 8px;
+}
+
+.thumb-md {
+  font-size: 40px;
+
+  grid-template-columns: 70px;
+  grid-template-rows: 70px;
+
+  border-radius: 15px;
+}
+
+.thumb-lg {
+  font-size: 60px;
+
+  grid-template-columns: 100px;
+  grid-template-rows: 100px;
+
+  border-radius: 15px;
+}
+
+.thumb-fill {
+  font-size: 60px;
+
+  aspect-ratio: 1;
+
+  grid-template-columns: minmax(0px, 1fr);
+  grid-template-rows: minmax(0px, 1fr);
+
+  border-radius: 15px;
+}
+
+.thumb-hero {
+  font-size: 140px;
+
+  aspect-ratio: 1;
+
+  grid-template-columns: minmax(0px, 1fr);
+  grid-template-rows: minmax(0px, 1fr);
+
+  border-radius: var(--radius-card);
+}
+
+.thumb-wide {
+  font-size: 60px;
+
+  aspect-ratio: 1.5;
+
+  grid-template-columns: minmax(0px, 1fr);
+  grid-template-rows: minmax(0px, 1fr);
+
+  border-radius: 15px;
+}

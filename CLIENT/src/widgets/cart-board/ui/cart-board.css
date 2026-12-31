@@ -1,0 +1,143 @@
+/* common */
+
+.cart-board {
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.cart-board-clear {
+  color: var(--label-2);
+
+  justify-self: end;
+
+  anchor-name: --cart-clear;
+}
+
+/* Без привязки к кнопке, в старых браузерах, стоит посередине экрана */
+.cart-board-clear-popover {
+  color: var(--label);
+
+  width: 250px;
+
+  margin: auto;
+  padding: 15px;
+
+  gap: 15px;
+
+  background: var(--window);
+  border: none;
+  border-radius: var(--radius-card);
+  outline: 1px solid var(--separator);
+
+  box-shadow: 0px 10px 30px rgb(0 0 0 / 10%);
+}
+
+.cart-board-clear-popover:popover-open {
+  display: grid;
+
+  animation: cart-board-clear-appear 0.15s;
+  pointer-events: auto;
+}
+
+/* Нажатие мимо только закрывает окошко, а не открывает продукт под пальцем */
+body:has(.cart-board-clear-popover:popover-open) {
+  pointer-events: none;
+}
+
+@keyframes cart-board-clear-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Под кнопкой, правые края вровень */
+@supports (position-area: bottom span-left) {
+  .cart-board-clear-popover {
+    margin: 0px;
+
+    position-anchor: --cart-clear;
+    position-area: bottom span-left;
+    top: 10px;
+  }
+}
+
+.cart-board-clear-title {
+  font-weight: 600;
+  text-align: center;
+}
+
+.cart-board-items {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* Последней строкой списка */
+.cart-board-add {
+  font-weight: 500;
+
+  display: grid;
+  gap: 5px;
+
+  grid-template-rows: 50px;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+
+  transition: background 0.15s;
+}
+
+.cart-board-add:hover {
+  background: var(--fill-2);
+}
+
+.cart-total {
+  padding: 20px;
+
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+}
+
+/* Строка одна, просветы вокруг неё уже дала карточка */
+.cart-total .option-row {
+  padding: 0px;
+}
+
+.cart-total-sum {
+  font-size: 18px;
+  font-weight: 600;
+
+  display: grid;
+  gap: 15px;
+
+  grid-auto-flow: column;
+  justify-content: space-between;
+}
+
+/* desktop */
+
+/* С 1024px, а не с 768px: рядом с боковой панелью двум колонкам тесно */
+@media (min-width: 1024px) {
+  .cart-board {
+    grid-template-columns: minmax(0px, 1fr) 320px;
+    align-items: start;
+  }
+
+  .cart-total {
+    transition: top 0.3s;
+
+    position: sticky;
+    top: calc(var(--header-top) + 10px);
+  }
+}

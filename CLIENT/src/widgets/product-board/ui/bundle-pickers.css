@@ -1,0 +1,26 @@
+/* Место в наборе: продукт и всё, что в нём выбирают */
+.bundle-item {
+  padding: 15px;
+
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: minmax(0px, 1fr);
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+}
+
+.bundle-item-head {
+  overflow-wrap: anywhere;
+
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: auto minmax(0px, 1fr) auto;
+  align-items: center;
+}
+
+.bundle-item-name {
+  font-weight: 500;
+}

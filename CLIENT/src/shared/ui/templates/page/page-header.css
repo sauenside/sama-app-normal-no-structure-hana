@@ -1,0 +1,50 @@
+/* common */
+
+.page-header {
+  display: grid;
+  gap: 10px;
+
+  grid-template-rows: minmax(35px, auto);
+  align-items: center;
+}
+
+.page-header-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
+/* Во всю ширину под названием */
+.page-header .hint {
+  grid-column: 1 / -1;
+}
+
+/* desktop */
+
+@media (min-width: 768px) {
+  .page-header {
+    grid-template-columns: minmax(0px, 1fr) auto;
+  }
+
+  .page-header-title {
+    font-size: 24px;
+  }
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  /* Крайние колонки равны, поэтому название ровно по центру */
+  .page-header {
+    grid-template-columns: minmax(70px, 1fr) minmax(0px, auto) minmax(70px, 1fr);
+  }
+
+  .page-header-title {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .page-header .hint {
+    text-align: center;
+  }
+}

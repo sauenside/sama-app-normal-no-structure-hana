@@ -1,0 +1,7 @@
+// Занятость: полный день, подработка, временная (на сезон), стажировка
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  TEMPORARY
+  INTERNSHIP
+}

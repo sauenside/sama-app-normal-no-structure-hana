@@ -1,0 +1,6 @@
+// За что указана зарплата
+enum SalaryPeriod {
+  HOUR
+  SHIFT
+  MONTH
+}

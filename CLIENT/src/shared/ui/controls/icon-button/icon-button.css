@@ -1,0 +1,22 @@
+.icon-button {
+  color: var(--label-2);
+
+  display: grid;
+
+  grid-template-columns: 35px;
+  grid-template-rows: 35px;
+  place-items: center;
+
+  background: var(--fill-2);
+  border-radius: 50%;
+
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.icon-button:hover {
+  color: var(--label);
+
+  background: var(--fill);
+}

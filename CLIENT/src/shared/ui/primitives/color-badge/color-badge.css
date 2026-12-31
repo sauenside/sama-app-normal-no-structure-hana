@@ -1,0 +1,28 @@
+/* Обводка нужна светлым цветам: без неё они сливаются с фоном */
+.color-badge {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  max-width: 100%;
+
+  padding: 0px 10px;
+
+  display: inline-grid;
+  gap: 5px;
+
+  grid-template-rows: 25px;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: start;
+
+  border-radius: var(--radius-pill);
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+
+.color-badge-text {
+  text-overflow: ellipsis;
+
+  overflow: hidden;
+}

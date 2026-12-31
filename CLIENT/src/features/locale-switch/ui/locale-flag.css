@@ -1,0 +1,11 @@
+/* Обводка: белая полоса флага не сливается с фоном */
+.locale-flag {
+  width: 20px;
+  height: 20px;
+
+  display: grid;
+
+  border-radius: 50%;
+  outline: 1px solid var(--separator);
+  outline-offset: -1px;
+}

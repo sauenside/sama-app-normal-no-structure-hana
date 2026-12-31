@@ -1,0 +1,32 @@
+/* Название и ряд под ним */
+.button-row {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.button-row-title {
+  color: var(--label-2);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* Ряд листается вбок и обрезает всё за своим краем, поэтому рамки элементов внутри него рисуются внутрь */
+.button-row-list {
+  display: grid;
+  gap: 10px;
+
+  grid-auto-flow: column;
+  align-items: start;
+  justify-content: start;
+
+  overflow-x: auto;
+
+  position: relative;
+}
+
+/* Выбранная кнопка тёмная, остальные белые, рамка им не нужна */
+.button-row-list .button:not(:focus-visible) {
+  outline: none;
+}

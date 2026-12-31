@@ -1,0 +1,69 @@
+// Продукт каталога: латте, футболка, монитор
+model Product {
+  id String @id @default(nanoid())
+
+  type ProductType @default(SIMPLE)
+
+  // Адрес страницы продукта на сайте магазина
+  slug String  @unique
+  // Артикул; не повторяется и у разновидностей, это проверяет сервис
+  sku  String? @unique
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  descriptionKk String?
+  descriptionRu String?
+  descriptionEn String?
+
+  // За одну единицу, null — цена по запросу
+  price Int?
+  unit  MeasurementUnit @default(PIECE)
+
+  // Что показывать: ничего, фото из галереи или эмодзи
+  mediaType MediaType @default(PICTURE)
+  emoji     String?
+
+  // Минуты от начала дня: 480 — это 08:00, null — доступен весь день. Конец раньше начала — через полночь
+  availableFrom  Int?
+  availableUntil Int?
+
+  // Сколько ждать после заказа, в минутах: 2880 — это 2 дня, null — не указано
+  wait Int?
+
+  // Есть ли в наличии
+  isActive  Boolean @default(true)
+  isEnabled Boolean @default(true)
+
+  position Int
+
+  pictures    ProductPicture[]
+  attributes  ProductAttribute[]
+  variants    ProductVariant[]
+  components  ProductComponent[]
+  modifiers   ProductModifier[]
+  labels      ProductLabel[]
+  // Одна из меток продукта, которую видно на карточке, null — ни одной
+  cardLabelId String?
+  cardLabel   Label?             @relation(fields: [cardLabelId], references: [id], onDelete: SetNull)
+  promotions  ProductPromotion[]
+
+  recommendations ProductRecommendation[] @relation("ProductRecommendations")
+  recommendedIn   ProductRecommendation[] @relation("RecommendedIn")
+
+  // Что входит в набор, только у BUNDLE
+  bundleGroups  ProductBundleGroup[]
+  // В какие наборы входит сам продукт
+  bundleOptions ProductBundleOption[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([categoryId, position])
+  @@index([position])
+  @@index([cardLabelId])
+}

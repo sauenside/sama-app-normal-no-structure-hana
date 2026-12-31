@@ -1,0 +1,31 @@
+// Настройки сайта: одна строка с постоянным id
+model Settings {
+  id Int @id @default(1)
+
+  // Языки витрины: только они видны в переключателе
+  enabledLocales Locale[] @default([kk, ru, en])
+  // Язык, на котором сайт открывается; всегда среди включённых
+  defaultLocale  Locale   @default(ru)
+
+  // По этому времени продукты доступны «с 08:00 до 11:00»
+  timeZone String @default("Asia/Almaty")
+
+  // Знак у всех цен; сами цены при смене не пересчитываются
+  currency      Currency @default(KZT)
+  // Номер WhatsApp, куда уходит заказ из корзины; null — заказать на сайте нельзя
+  orderPhone    String?
+  // На паузе меню и корзина работают, а отправить заказ нельзя
+  acceptsOrders Boolean  @default(true)
+
+  // Показывать ли покупателям одобренные отзывы. Написать новый можно и когда они скрыты
+  showReviews Boolean @default(false)
+
+  // Разделы в меню сайта. Скрытый открывается только по прямой ссылке
+  showPromotions Boolean @default(true)
+  showPosts      Boolean @default(true)
+  showVacancies  Boolean @default(true)
+
+  nameAnimation NameAnimation @default(WAVE)
+
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+}

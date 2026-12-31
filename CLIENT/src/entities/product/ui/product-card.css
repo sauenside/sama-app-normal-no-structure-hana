@@ -1,0 +1,102 @@
+/* Без рамки и подложки: карточку держит само фото. Ссылка и значок у цены в одной ячейке, значок сверху */
+.product-card {
+  display: grid;
+
+  grid-template-columns: minmax(0px, 1fr);
+  align-items: center;
+  align-content: start;
+}
+
+.product-card > * {
+  grid-area: 1 / 1;
+}
+
+.product-card-link {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: auto minmax(0px, 1fr);
+  align-items: center;
+}
+
+/* В углу фото, нажатие проходит сквозь метку к ссылке. Ширина как у фото */
+.product-card .product-labels {
+  max-width: 100px;
+
+  padding: 5px;
+
+  grid-auto-columns: minmax(0px, max-content);
+  align-self: start;
+
+  pointer-events: none;
+}
+
+/* Правая колонка пустая: над ней лежит значок */
+.product-card-content {
+  display: grid;
+  gap: 5px 10px;
+
+  grid-template-columns: minmax(0px, 1fr) 35px;
+}
+
+.product-card-content > div {
+  grid-column: 1;
+}
+
+.product-card-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Прежняя цена под новой: рядом они и значок на узкой карточке не помещаются */
+.product-card .price {
+  color: var(--label-2);
+
+  gap: 0px;
+
+  grid-auto-flow: row;
+}
+
+.product-card.is-pale .thumb,
+.product-card.is-pale .product-card-name,
+.product-card.is-pale .price {
+  opacity: 0.5;
+}
+
+/* Во всю высоту ряда: цены соседних карточек на одной линии, даже если название в две строки */
+.product-card.is-vertical {
+  align-items: end;
+  align-content: stretch;
+}
+
+.product-card.is-vertical .product-card-link {
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+  grid-template-rows: auto minmax(0px, 1fr);
+  align-items: stretch;
+  align-self: stretch;
+}
+
+/* Название во всю ширину, место для значка только у цены, она внизу */
+.product-card.is-vertical .product-card-content {
+  grid-template-rows: minmax(0px, 1fr) auto;
+}
+
+.product-card.is-vertical .product-card-name {
+  grid-column: 1 / -1;
+}
+
+/* Фото здесь во всю карточку */
+.product-card.is-vertical .product-labels {
+  max-width: none;
+
+  padding: 10px;
+}
+
+/* Высотой со значок */
+.product-card.is-vertical .price {
+  min-height: 35px;
+
+  align-content: center;
+}

@@ -1,0 +1,29 @@
+.product-board-info {
+  display: grid;
+  gap: 25px;
+
+  grid-template-columns: minmax(0px, 1fr);
+  align-content: start;
+}
+
+.product-board-summary {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* Ссылка на акцию */
+.product-board-summary a {
+  text-decoration: underline;
+
+  justify-self: start;
+}
+
+.product-board-summary .price {
+  font-size: 18px;
+}
+
+.product-board-summary .old-price {
+  font-size: 14px;
+}

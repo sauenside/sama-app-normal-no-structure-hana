@@ -1,0 +1,36 @@
+// Характеристика продукта: цвет, материал, диагональ, вес
+model Attribute {
+  id String @id @default(nanoid())
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  // Видна только в админке: отличает «размер» обуви от «размер» одежды
+  note String?
+
+  type AttributeType @default(LIST)
+
+  // Единица измерения, только для чисел: «см», «кг», «дюйм»
+  unitKk String?
+  unitRu String?
+  unitEn String?
+
+  // Показывать ли в фильтре на сайте магазина
+  isFilterable Boolean @default(true)
+  // Показывать ли покупателям
+  isEnabled    Boolean @default(true)
+
+  position Int
+
+  // Какие категории его выбрали; выбор корневой действует и на её подкатегории
+  categories Category[]
+  values     AttributeValue[]
+  // Продукты, у которых он записан как характеристика
+  products   ProductAttribute[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([position])
+}

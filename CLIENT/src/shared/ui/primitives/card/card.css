@@ -1,0 +1,51 @@
+/* common */
+
+.cards {
+  display: grid;
+  gap: 30px 20px;
+
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  align-items: start;
+}
+
+/* Без рамки и подложки, как карточка продукта */
+.card {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+  align-content: start;
+}
+
+.card-title {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Того же размера, что и фото соседей; длинное название делает карточку выше */
+.card-cover {
+  color: var(--tone-label);
+  font-size: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+
+  aspect-ratio: 1.5;
+
+  padding: 25px;
+
+  display: grid;
+
+  align-items: end;
+
+  border-radius: 15px;
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .cards {
+    gap: 20px;
+
+    grid-template-columns: minmax(0px, 1fr);
+  }
+}

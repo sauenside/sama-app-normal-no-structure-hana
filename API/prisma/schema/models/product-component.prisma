@@ -1,0 +1,19 @@
+// Состав продукта: эспрессо 40 мл, хлопок 95 %
+model ProductComponent {
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  componentId String
+  component   Component @relation(fields: [componentId], references: [id], onDelete: Restrict)
+
+  // Количество и единица заполнены вместе, null — без количества
+  amount Float?
+  unit   MeasurementUnit?
+
+  // Может ли покупатель убрать: лук из бургера — да, хлопок из футболки — нет
+  isRemovable Boolean @default(false)
+
+  position Int
+
+  @@id([productId, componentId])
+  @@index([componentId])
+}

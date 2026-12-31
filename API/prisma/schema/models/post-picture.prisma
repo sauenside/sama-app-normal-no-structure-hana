@@ -1,0 +1,12 @@
+// Фото публикации, первое по порядку — обложка
+model PostPicture {
+  postId    String
+  post      Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  pictureId String
+  picture   Picture @relation(fields: [pictureId], references: [id], onDelete: Restrict)
+
+  position Int
+
+  @@id([postId, pictureId])
+  @@index([pictureId])
+}

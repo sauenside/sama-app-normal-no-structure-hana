@@ -1,0 +1,10 @@
+/* Сама метка не видна, по ней бледнеет ссылка */
+.pending-mark {
+  display: none;
+}
+
+/* Задержка: если страница открылась сразу, ссылка не мигает */
+a:has(.pending-mark) {
+  opacity: 0.5;
+  transition: opacity 0.15s 0.1s;
+}

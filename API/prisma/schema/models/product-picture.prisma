@@ -1,0 +1,17 @@
+// Фото в галерее продукта, первое по порядку главное
+model ProductPicture {
+  id String @id @default(nanoid())
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  pictureId String
+  picture   Picture @relation(fields: [pictureId], references: [id], onDelete: Restrict)
+
+  position Int
+
+  // Разновидности, при выборе которых показывается это фото
+  variants ProductVariant[]
+
+  @@unique([productId, pictureId])
+  @@index([pictureId])
+}

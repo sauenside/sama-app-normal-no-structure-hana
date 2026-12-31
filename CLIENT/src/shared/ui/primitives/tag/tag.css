@@ -1,0 +1,15 @@
+.tag {
+  font-size: 12px;
+  font-weight: 500;
+
+  padding: 0px 10px;
+
+  display: grid;
+
+  grid-template-rows: 25px;
+  align-items: center;
+  justify-self: start;
+
+  background: var(--fill);
+  border-radius: var(--radius-pill);
+}

@@ -1,0 +1,59 @@
+.product-action {
+  display: grid;
+
+  grid-template-columns: 35px;
+  grid-template-rows: 35px;
+  align-items: center;
+  justify-self: end;
+
+  background: var(--fill);
+  border-radius: var(--radius-pill);
+
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.product-action.is-open {
+  grid-template-columns: 30px minmax(15px, auto) 35px;
+}
+
+/* Лежит поверх ссылки карточки, нажатие достаётся ей */
+.product-action.is-arrow {
+  justify-items: center;
+
+  pointer-events: none;
+}
+
+.product-action button {
+  display: grid;
+
+  align-self: stretch;
+  place-items: center;
+}
+
+.product-action button:disabled {
+  color: var(--label-3);
+
+  cursor: default;
+}
+
+.product-action-count {
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Цена и название уступают место количеству */
+.product-card:has(.product-action.is-open) .product-card-content {
+  grid-template-columns: minmax(0px, 1fr) 75px;
+}
+
+/* Только мышь: на телефоне наведение залипает после нажатия */
+@media (hover: hover) {
+  .product-action:not(.is-open):hover,
+  a:hover + .product-action.is-arrow {
+    color: var(--accent-label);
+
+    background: var(--accent);
+  }
+}

@@ -1,0 +1,39 @@
+.checkbox {
+  width: 20px;
+  height: 20px;
+
+  margin: 0px;
+
+  display: block;
+
+  background: var(--window);
+  border-radius: 50%;
+  outline: 2px solid var(--border);
+  outline-offset: -2px;
+  appearance: none;
+
+  transition: background 0.12s, outline-color 0.12s;
+  cursor: pointer;
+}
+
+.checkbox:not(:disabled):hover {
+  outline-color: var(--accent);
+}
+
+.checkbox:checked {
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.2 2.2 4.6-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 10px no-repeat;
+  outline-color: var(--accent);
+}
+
+/* Выбран клавишей Tab: кольцо снаружи */
+.checkbox:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+/* Бледнеет вся строка, в которой он стоит */
+.checkbox:disabled {
+  cursor: default;
+}

@@ -1,0 +1,6 @@
+enum AttributeType {
+  LIST
+  COLOR
+  NUMBER
+  BOOLEAN
+}

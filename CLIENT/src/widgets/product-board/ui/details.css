@@ -1,0 +1,17 @@
+.details {
+  display: grid;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* Админ ничего не заполнил */
+.details:empty {
+  display: none;
+}
+
+.details-parts {
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}

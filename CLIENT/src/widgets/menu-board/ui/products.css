@@ -1,0 +1,33 @@
+.products {
+  display: grid;
+  gap: 30px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* При прокрутке к разделу он останавливается под полосой с подкатегориями, а не под шапкой */
+.products-section {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+
+  scroll-margin-top: calc(var(--header-top) + 65px);
+}
+
+.products-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Категорию выбрали нажатием: новые продукты проявляются */
+.menu-board-body.is-chosen .products {
+  animation: products-appear 0.2s;
+}
+
+@keyframes products-appear {
+  from {
+    opacity: 0;
+  }
+}

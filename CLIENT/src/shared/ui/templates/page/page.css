@@ -1,0 +1,67 @@
+/* common */
+
+/* Расстояния на странице держатся только на gap */
+.page {
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.page-lead {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Название и всё, что к нему относится */
+.page-content {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+  align-content: start;
+}
+
+/* Логотип над названием и кнопка под ним своей ширины, а не во всю страницу */
+.page-content > .thumb,
+.page-content > .primary-button {
+  justify-self: start;
+}
+
+.page-section {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.page-section-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.page-actions {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* desktop */
+
+@media (min-width: 768px) {
+  .page-title {
+    font-size: 32px;
+  }
+
+  /* Кнопка «назад» на компьютере стоит в шапке сайта */
+  .page .back-button {
+    display: none;
+  }
+}

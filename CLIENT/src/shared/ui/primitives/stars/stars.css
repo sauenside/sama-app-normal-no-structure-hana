@@ -1,0 +1,17 @@
+.stars {
+  display: grid;
+  gap: 5px;
+
+  grid-auto-flow: column;
+  justify-content: start;
+}
+
+.star {
+  color: var(--label-3);
+}
+
+.star.is-active {
+  color: var(--accent);
+
+  fill: currentColor;
+}

@@ -1,0 +1,31 @@
+// Публикация: новость или рассказ о вещи, который открывают по QR-коду
+model Post {
+  id String @id @default(nanoid())
+
+  // Адрес страницы на сайте магазина. В QR-коде вместо него id: напечатанный код не должен сломаться
+  slug String @unique
+
+  titleKk String
+  titleRu String
+  titleEn String
+
+  contentKk String?
+  contentRu String?
+  contentEn String?
+
+  // Первое фото — обложка
+  pictures PostPicture[]
+
+  // Показывать ли в новостях; если нет, публикацию открывают только по ссылке или QR-коду
+  isListed    Boolean  @default(true)
+  // Дата в новостях; будущая — новость появится сама
+  publishedAt DateTime @default(now()) @db.Timestamptz(6)
+
+  // Открывается ли страница вообще
+  isEnabled Boolean @default(true)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([isListed, publishedAt])
+}

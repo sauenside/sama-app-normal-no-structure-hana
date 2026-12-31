@@ -1,0 +1,6 @@
+// Отзыв видят все, предложение и жалобу только владелец
+enum ReviewType {
+  REVIEW
+  SUGGESTION
+  COMPLAINT
+}

@@ -1,0 +1,25 @@
+.facts {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.fact {
+  overflow-wrap: anywhere;
+
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 2fr) minmax(0px, 3fr);
+}
+
+.fact-name {
+  color: var(--label-2);
+}
+
+.fact.is-active,
+.fact.is-active .fact-name {
+  color: var(--label);
+  font-weight: 500;
+}

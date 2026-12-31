@@ -1,0 +1,52 @@
+/* common */
+
+.business-cover {
+  --name-size: 40px;
+}
+
+.business-cover > .cover-content {
+  container-type: inline-size;
+
+  gap: 10px;
+}
+
+.business-cover .thumb {
+  justify-self: start;
+}
+
+.business-cover-name {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 110%;
+}
+
+/* Без фото название во весь блок, но самое длинное слово помещается в строку */
+.business-cover:not(.has-picture) .business-cover-name {
+  font-size: clamp(24px, 150cqw / var(--longest-word), var(--name-size));
+}
+
+/* desktop */
+
+@media (min-width: 768px) {
+  .business-cover.is-main {
+    --name-size: 90px;
+    --cover-height: 300px;
+  }
+
+  .business-cover.is-main > .cover-content {
+    padding: 40px;
+  }
+
+  .business-cover.is-main.has-picture .business-cover-name {
+    font-size: 32px;
+  }
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .business-cover.is-main {
+    --name-size: 45px;
+    --cover-height: 240px;
+  }
+}

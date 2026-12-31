@@ -1,0 +1,29 @@
+/*
+  Остаётся под шапкой, продукты прокручиваются под ней. top прячет за шапку подпись с просветом под ней,
+  и на виду остаются только кнопки с просветом под ними.
+  Без подкатегорий высота нулевая: она меняется плавно, и всё под полосой не прыгает
+*/
+.sub-categories {
+  display: grid;
+
+  grid-template-columns: minmax(0px, 1fr);
+  grid-template-rows: 0px;
+  align-items: start;
+
+  background: var(--bg);
+
+  transition:
+    grid-template-rows 0.3s,
+    top 0.3s;
+
+  overflow: clip;
+
+  position: sticky;
+  top: calc(var(--header-top) - 25px);
+  z-index: 1;
+}
+
+/* Подпись, просвет, ряд кнопок и ещё 10px под ними */
+.menu-board-body.has-bar .sub-categories {
+  grid-template-rows: 80px;
+}

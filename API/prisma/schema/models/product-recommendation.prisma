@@ -1,0 +1,12 @@
+// Что предложить вместе с продуктом: к кофе десерт
+model ProductRecommendation {
+  productId     String
+  product       Product @relation("ProductRecommendations", fields: [productId], references: [id], onDelete: Cascade)
+  recommendedId String
+  recommended   Product @relation("RecommendedIn", fields: [recommendedId], references: [id], onDelete: Cascade)
+
+  position Int
+
+  @@id([productId, recommendedId])
+  @@index([recommendedId])
+}

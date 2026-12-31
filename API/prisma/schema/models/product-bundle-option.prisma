@@ -1,0 +1,14 @@
+// Продукт, который можно взять на это место в наборе
+model ProductBundleOption {
+  groupId   String
+  group     ProductBundleGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  // Доплата к цене набора, 0 — без доплаты
+  price    Int @default(0)
+  position Int
+
+  @@id([groupId, productId])
+  @@index([productId])
+}

@@ -1,0 +1,21 @@
+.icon-badge {
+  display: grid;
+
+  grid-template-columns: 45px;
+  grid-template-rows: 45px;
+  place-items: center;
+  justify-self: start;
+
+  background: var(--fill);
+  border-radius: 50%;
+
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+a:hover > .icon-badge {
+  color: var(--accent-label);
+
+  background: var(--accent);
+}

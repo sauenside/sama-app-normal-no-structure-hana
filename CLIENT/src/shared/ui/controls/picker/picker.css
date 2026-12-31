@@ -1,0 +1,54 @@
+/* common */
+
+/* Название, пояснение и варианты под ними */
+.picker {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+.picker-title {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.picker-options {
+  display: grid;
+  gap: 10px;
+}
+
+/* Поля вокруг: кольцо выбранного кружка рисуется снаружи */
+.picker-options.is-round {
+  padding: 5px;
+
+  gap: 15px;
+
+  grid-template-columns: repeat(auto-fill, 35px);
+  grid-auto-rows: 35px;
+}
+
+.picker-options.is-row {
+  grid-auto-flow: column;
+}
+
+.picker-options.is-list {
+  gap: 0px;
+
+  grid-template-columns: minmax(0px, 1fr);
+
+  border-radius: var(--radius-card);
+}
+
+.picker.is-missing .hint {
+  color: var(--red);
+}
+
+/* mobile */
+
+/* Самые узкие телефоны: в ряд слова не помещаются */
+@media (max-width: 359px) {
+  .picker-options.is-row {
+    grid-auto-flow: row;
+  }
+}

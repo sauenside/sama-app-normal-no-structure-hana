@@ -1,0 +1,19 @@
+.message-page {
+  text-align: center;
+
+  padding: 100px 15px;
+
+  display: grid;
+  gap: 10px;
+
+  justify-items: center;
+}
+
+.message-page-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.message-page-text {
+  color: var(--label-2);
+}

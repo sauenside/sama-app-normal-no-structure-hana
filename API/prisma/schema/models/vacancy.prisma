@@ -1,0 +1,36 @@
+// Вакансия: «бариста»
+model Vacancy {
+  id String @id @default(nanoid())
+
+  slug String @unique
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  // Обязанности, требования и условия одним текстом с абзацами
+  descriptionKk String?
+  descriptionRu String?
+  descriptionEn String?
+
+  employmentType EmploymentType @default(FULL_TIME)
+
+  // Целые суммы. Пусто оба — «по договорённости», одно — «от» или «до»
+  salaryFrom   Int?
+  salaryTo     Int?
+  salaryPeriod SalaryPeriod @default(MONTH)
+
+  // Кому звонить или писать: «Айгуль, управляющая»
+  contactName String?
+  // По этому же номеру пишут в WhatsApp
+  phone       String
+
+  // Набор закрыт — выключили, запись остаётся на следующий раз
+  isEnabled Boolean @default(true)
+  position  Int
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([position])
+}

@@ -1,0 +1,6 @@
+/* Абзацы остаются такими, как их набрал админ */
+.prose {
+  line-height: 24px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

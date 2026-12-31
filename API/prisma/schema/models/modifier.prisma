@@ -1,0 +1,33 @@
+// Что покупатель выбирает к продукту: объём, добавки, упаковка
+model Modifier {
+  id String @id @default(nanoid())
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  descriptionKk String?
+  descriptionRu String?
+  descriptionEn String?
+
+  // Видна только в админке: отличает «Размер» для кофе от «Размер» для пиццы
+  note String?
+
+  // Обязательно ли выбрать: true — хотя бы один вариант, false — можно пропустить
+  isRequired Boolean @default(false)
+  // Сколько вариантов можно выбрать: 1 — только один, null — без ограничения
+  maxSelect  Int?    @default(1)
+
+  isActive  Boolean @default(true)
+  isEnabled Boolean @default(true)
+
+  position Int
+
+  options  ModifierOption[]
+  products ProductModifier[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([position])
+}

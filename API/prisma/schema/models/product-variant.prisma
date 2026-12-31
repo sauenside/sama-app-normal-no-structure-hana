@@ -1,0 +1,27 @@
+// Разновидность, которую выбирает покупатель: чёрная M, белая L
+model ProductVariant {
+  id String @id @default(nanoid())
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  // По одному значению каждого атрибута, по которому выбирают
+  values ProductVariantValue[]
+
+  sku   String? @unique
+  // null — цена продукта
+  price Int?
+
+  // Какое фото из галереи показать при выборе, null — галерея остаётся как есть
+  productPictureId String?
+  productPicture   ProductPicture? @relation(fields: [productPictureId], references: [id], onDelete: SetNull)
+
+  // Есть ли в наличии
+  isActive  Boolean @default(true)
+  isEnabled Boolean @default(true)
+
+  position Int
+
+  @@index([productId, position])
+  @@index([productPictureId])
+}

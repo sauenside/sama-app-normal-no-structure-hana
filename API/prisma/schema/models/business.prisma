@@ -1,0 +1,60 @@
+// Филиал бизнеса: «Milady на Абая»
+model Business {
+  id String @id @default(nanoid())
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  descriptionKk String?
+  descriptionRu String?
+  descriptionEn String?
+
+  logoId String?
+  logo   Picture? @relation("BusinessLogo", fields: [logoId], references: [id], onDelete: Restrict)
+
+  // Большое фото вверху сайта
+  coverId String?
+  cover   Picture? @relation("BusinessCover", fields: [coverId], references: [id], onDelete: Restrict)
+
+  // Первый номер — основной
+  phones String[]
+  email  String?
+  // Соцсети: [{ "type": "INSTAGRAM", "url": "https://…" }]
+  links  Json     @default("[]")
+
+  addressKk String?
+  addressRu String?
+  addressEn String?
+  // Ссылка на 2GIS, Google или Яндекс Карты
+  mapUrl    String?
+  // Сайт филиала: у каждого свой сервер и свой каталог
+  siteUrl   String?
+
+  // График: [{ "weekday": "MONDAY", "opensAt": 480, "closesAt": 1320 }], нет дня — выходной.
+  // Минуты от начала дня; конец раньше начала — через полночь, одинаковые — круглосуточно
+  schedule Json @default("[]")
+
+  // Процент за обслуживание от 1 до 100, null — не берут
+  serviceCharge     Int?
+  // Виден ли процент покупателям
+  showServiceCharge Boolean @default(true)
+
+  // Гостевая сеть, её видят все покупатели; нет пароля — сеть открытая
+  wifiName     String?
+  wifiPassword String?
+
+  // Филиал, чей каталог на этом сервере; такой всегда один, это проверяет сервис
+  isDefault Boolean @default(false)
+  // Показывать ли покупателям
+  isEnabled Boolean @default(true)
+
+  position Int
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([position])
+  @@index([logoId])
+  @@index([coverId])
+}

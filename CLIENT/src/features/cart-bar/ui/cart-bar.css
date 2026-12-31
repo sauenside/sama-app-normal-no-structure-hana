@@ -1,0 +1,16 @@
+/* Всегда внизу экрана, пока видно меню */
+.cart-bar {
+  display: grid;
+
+  justify-content: center;
+
+  pointer-events: none;
+
+  position: sticky;
+  bottom: 15px;
+  z-index: 1;
+}
+
+.cart-bar .primary-button {
+  pointer-events: auto;
+}

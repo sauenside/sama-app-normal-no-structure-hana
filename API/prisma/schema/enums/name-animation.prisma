@@ -1,0 +1,18 @@
+// Как двигается название компании в шапке сайта
+enum NameAnimation {
+  NONE
+  WAVE
+  BOUNCE
+  FLIP
+  TYPING
+  FOG
+  BREATHING
+  HEARTBEAT
+  FLOATING
+  SWING
+  JELLY
+  SPIN
+  SHINE
+  GRADIENT
+  FLICKER
+}

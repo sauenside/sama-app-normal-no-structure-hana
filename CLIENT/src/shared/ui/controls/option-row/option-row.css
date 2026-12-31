@@ -1,0 +1,42 @@
+.option-row {
+  line-height: 20px;
+
+  padding: 10px 0px;
+
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: minmax(0px, 1fr) auto auto;
+  grid-template-rows: minmax(30px, auto);
+  align-items: center;
+
+  transition: opacity 0.15s;
+  cursor: pointer;
+}
+
+.option-row:has(.thumb) {
+  grid-template-columns: auto minmax(0px, 1fr) auto auto;
+}
+
+.option-row + .option-row {
+  border-top: 1px solid var(--separator);
+}
+
+/* Нет в наличии или уже выбрано сколько можно */
+.option-row:has(:disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.option-row-name {
+  overflow-wrap: anywhere;
+}
+
+.option-row-price {
+  color: var(--label-2);
+  white-space: nowrap;
+}
+
+.option-row:hover .checkbox:enabled {
+  outline-color: var(--accent);
+}

@@ -1,0 +1,17 @@
+// Вход на одном устройстве
+model Session {
+  id String @id @default(nanoid())
+
+  accountId String
+  account   Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  // Отпечаток refresh token: сам он лежит только в браузере
+  tokenHash String @unique
+
+  // Каждое обновление access token отодвигает срок
+  expiresAt DateTime @db.Timestamptz(6)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([accountId])
+}

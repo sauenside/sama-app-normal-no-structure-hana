@@ -1,0 +1,43 @@
+// Акция: скидка или просто объявление, например «кофе дня»
+model Promotion {
+  id String @id @default(nanoid())
+
+  // Адрес страницы акции на сайте магазина
+  slug String @unique
+
+  nameKk String
+  nameRu String
+  nameEn String
+
+  descriptionKk String?
+  descriptionRu String?
+  descriptionEn String?
+
+  // Картинка акции
+  pictureId String?
+  picture   Picture? @relation(fields: [pictureId], references: [id], onDelete: Restrict)
+  // Цвет карточки, например #303030; null — сайт выбирает сам
+  color     String?
+
+  discountType  DiscountType @default(NONE)
+  // Процент от 1 до 100 или сумма, null — акция без скидки
+  discountValue Int?
+
+  // null — действует сразу
+  startsAt DateTime? @db.Timestamptz(6)
+  // null — без срока окончания
+  endsAt   DateTime? @db.Timestamptz(6)
+
+  isActive  Boolean @default(true)
+  isEnabled Boolean @default(true)
+
+  position Int
+
+  products ProductPromotion[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([position])
+  @@index([pictureId])
+}

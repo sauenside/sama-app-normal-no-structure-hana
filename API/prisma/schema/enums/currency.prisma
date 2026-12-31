@@ -1,0 +1,13 @@
+// Валюта цен. Цены целые, без копеек и центов
+enum Currency {
+  KZT
+  USD
+  EUR
+  RUB
+  GBP
+  CNY
+  TRY
+  AED
+  KGS
+  UZS
+}

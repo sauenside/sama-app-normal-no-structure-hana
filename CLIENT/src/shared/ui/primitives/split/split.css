@@ -1,0 +1,37 @@
+/* common */
+
+.split {
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* desktop */
+
+/* С 1024px, а не с 768px: рядом с боковой панелью двум колонкам тесно */
+@media (min-width: 1024px) {
+  .split {
+    gap: 40px;
+
+    grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr);
+    align-items: start;
+  }
+
+  /* Короткая колонка остаётся на экране, пока листают длинную */
+  .split > div {
+    transition: top 0.3s;
+
+    position: sticky;
+    top: calc(var(--header-top) + 10px);
+  }
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  /* Без фото: эмодзи не должен занимать весь первый экран */
+  .split > .thumb-hero {
+    aspect-ratio: 2;
+  }
+}

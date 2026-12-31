@@ -1,0 +1,61 @@
+/* common */
+
+.business-cards {
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  align-items: start;
+}
+
+.business-card {
+  display: grid;
+
+  grid-template-columns: minmax(0px, 1fr);
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+}
+
+/* Низ скругляет сама карточка */
+.business-card .business-cover {
+  border-radius: 0px;
+}
+
+.business-card-content {
+  padding: 20px;
+
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+}
+
+/* Отступ снизу уже есть у карточки */
+.business-card .collapse:last-child {
+  padding-bottom: 0px;
+}
+
+/* Адреса нет: отделять линией не от чего */
+.business-card-content > .collapse:first-child {
+  padding-top: 0px;
+
+  border-top: none;
+}
+
+/* Уже обычного: четыре кнопки помещаются в один ряд */
+.business-card .action-links {
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .business-cards {
+    grid-template-columns: minmax(0px, 1fr);
+  }
+}

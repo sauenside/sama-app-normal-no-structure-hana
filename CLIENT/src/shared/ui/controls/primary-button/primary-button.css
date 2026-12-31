@@ -1,0 +1,32 @@
+.primary-button {
+  color: var(--accent-label);
+  font-weight: 500;
+  text-align: center;
+
+  padding: 0px 20px;
+
+  display: grid;
+  gap: 10px;
+
+  grid-template-rows: minmax(45px, auto);
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+
+  transition: background 0.15s;
+}
+
+.primary-button:hover {
+  background: var(--accent-hover);
+}
+
+.primary-button:disabled {
+  color: var(--label-2);
+
+  background: var(--fill);
+
+  cursor: default;
+}

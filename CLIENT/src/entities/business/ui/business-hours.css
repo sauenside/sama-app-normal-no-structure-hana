@@ -1,0 +1,9 @@
+.business-hours {
+  display: grid;
+  gap: 5px;
+}
+
+.business-hours-value {
+  font-size: 24px;
+  font-weight: 600;
+}

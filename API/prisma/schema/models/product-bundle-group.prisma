@@ -1,0 +1,20 @@
+// Одно место в наборе: кофе, вода, пончик на выбор
+model ProductBundleGroup {
+  id String @id @default(nanoid())
+
+  bundleId String
+  bundle   Product @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+
+  // Нужно, только если есть выбор: «пончик на выбор»
+  nameKk String?
+  nameRu String?
+  nameEn String?
+
+  quantity Int @default(1)
+  position Int
+
+  // Один продукт входит всегда, из нескольких покупатель выбирает один
+  options ProductBundleOption[]
+
+  @@index([bundleId, position])
+}

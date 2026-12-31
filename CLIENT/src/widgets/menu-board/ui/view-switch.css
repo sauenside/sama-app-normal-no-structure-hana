@@ -1,0 +1,60 @@
+/* common */
+
+.view-switch {
+  display: grid;
+  gap: 10px;
+
+  grid-auto-flow: column;
+
+  align-items: center;
+  justify-content: space-between;
+}
+
+.view-switch .icon-button {
+  background: var(--fill);
+}
+
+.view-switch .icon-button.is-active {
+  color: var(--accent-label);
+
+  background: var(--accent);
+}
+
+.view-switch-label {
+  font-weight: 500;
+}
+
+/* desktop */
+
+/* Иконка с надписью */
+@media (min-width: 768px) {
+  .view-switch .icon-button {
+    color: var(--label);
+
+    padding: 0px 10px;
+
+    gap: 5px;
+
+    grid-template-columns: auto auto;
+
+    background: var(--window);
+    border-radius: var(--radius-pill);
+  }
+
+  .view-switch .icon-button:hover:not(.is-active) {
+    background: var(--fill-2);
+  }
+
+  /* :where, чтобы кольцо фокуса перебивало рамку */
+  .view-switch :where(.icon-button:not(.is-active)) {
+    outline: 1px solid var(--border);
+  }
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .view-switch-label {
+    display: none;
+  }
+}

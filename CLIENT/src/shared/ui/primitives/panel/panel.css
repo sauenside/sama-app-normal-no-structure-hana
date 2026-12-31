@@ -1,0 +1,50 @@
+/* common */
+
+.panels {
+  display: grid;
+  gap: 10px;
+
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  align-items: start;
+}
+
+.panel {
+  padding: 20px;
+
+  display: grid;
+  gap: 15px;
+
+  grid-template-columns: minmax(0px, 1fr);
+  align-content: start;
+
+  background: var(--window);
+  border-radius: var(--radius-card);
+}
+
+.panel-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* С тенью и не больше двух в ряд. Высокий блок стоит рядом с двумя обычными */
+.panels.is-raised {
+  grid-template-columns: repeat(auto-fill, minmax(max(320px, 40%), 1fr));
+  align-items: stretch;
+}
+
+.panel.is-tall {
+  grid-row: span 2;
+}
+
+.panels.is-raised > .panel {
+  box-shadow: var(--shadow);
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .panels,
+  .panels.is-raised {
+    grid-template-columns: minmax(0px, 1fr);
+  }
+}

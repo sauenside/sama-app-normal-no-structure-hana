@@ -1,0 +1,51 @@
+/* common */
+
+.action-links {
+  white-space: nowrap;
+
+  display: grid;
+  gap: 15px 5px;
+
+  grid-template-columns: repeat(auto-fill, 80px);
+}
+
+.action-link {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+
+  display: grid;
+  gap: 5px;
+
+  align-content: start;
+  justify-items: center;
+}
+
+.action-link-icon {
+  display: grid;
+
+  grid-template-columns: 55px;
+  grid-template-rows: 55px;
+  place-items: center;
+
+  background: var(--fill);
+  border-radius: 50%;
+
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.action-link:hover .action-link-icon {
+  color: var(--accent-label);
+
+  background: var(--accent);
+}
+
+/* mobile */
+
+@media (max-width: 767px) {
+  .action-links {
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+  }
+}
